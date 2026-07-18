@@ -1,0 +1,10 @@
+{
+  "extensionName": {
+    "message": "dアニメストア シーク後フリーズ修正",
+    "description": "拡張機能の名前"
+  },
+  "extensionDescription": {
+    "message": "Firefoxでdアニメストアの動画をシークすると、数秒先の映像が表示されたまま一時的に止まる問題を修正します。",
+    "description": "拡張機能の説明"
+  }
+}

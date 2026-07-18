@@ -1,0 +1,33 @@
+{
+  "name": "d-anime-store-seek-freeze-fix",
+  "private": true,
+  "description": "Firefox WebExtension that fixes the post-seek video freeze on d Anime Store.",
+  "license": "MPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maristie/d-anime-store-seek-freeze-fix.git"
+  },
+  "bugs": {
+    "url": "https://github.com/maristie/d-anime-store-seek-freeze-fix/issues"
+  },
+  "homepage": "https://github.com/maristie/d-anime-store-seek-freeze-fix#readme",
+  "scripts": {
+    "check": "node --check extension/rap-fix.js && node --check scripts/build-extension.mjs && node --test tests/rap-fix.test.mjs && npm run lint:webext",
+    "lint:webext": "node scripts/build-extension.mjs --lint-only",
+    "package": "npm run check && node scripts/build-extension.mjs",
+    "test": "npm run check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "webExt": {
+    "sourceDir": "extension"
+  },
+  "devDependencies": {
+    "adm-zip": "0.6.0",
+    "web-ext": "10.5.0"
+  },
+  "overrides": {
+    "adm-zip": "0.6.0"
+  }
+}

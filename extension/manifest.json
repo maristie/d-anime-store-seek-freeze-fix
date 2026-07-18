@@ -1,0 +1,44 @@
+{
+  "manifest_version": 2,
+  "name": "__MSG_extensionName__",
+  "version": "1.0.0",
+  "description": "__MSG_extensionDescription__",
+  "default_locale": "ja",
+  "icons": {
+    "16": "icons/accurate-seek.svg",
+    "32": "icons/accurate-seek.svg",
+    "48": "icons/accurate-seek.svg",
+    "64": "icons/accurate-seek.svg",
+    "96": "icons/accurate-seek.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{f84354d0-0970-4bfa-aa0a-f28787971a4c}",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "https://animestore.docomo.ne.jp/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://animestore.docomo.ne.jp/animestore/sc_pc*",
+        "https://animestore.docomo.ne.jp/animestore/sc_d_pc*",
+        "https://animestore.docomo.ne.jp/animestore/sc_pc_l*",
+        "https://animestore.docomo.ne.jp/animestore/sc_d_pc_l*"
+      ],
+      "js": [
+        "rap-fix.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    }
+  ]
+}

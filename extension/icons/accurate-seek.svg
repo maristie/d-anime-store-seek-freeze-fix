@@ -1,0 +1,10 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <title>Anime playback and accurate seek mark</title>
+  <rect x="4" y="4" width="88" height="88" rx="22" fill="#E95F3A"/>
+  <path d="M25 19v48h19c20 0 31-9 31-24s-11-24-31-24H25Z" fill="none" stroke="#FFF8E8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m41 31 21 12-21 12Z" fill="#3D274D"/>
+  <path d="M22 77h52" fill="none" stroke="#3D274D" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="58" cy="77" r="5" fill="#FFD06A" stroke="#FFF8E8" stroke-width="2"/>
+  <path d="M79 13c0 5 2 7 7 7-5 0-7 2-7 7 0-5-2-7-7-7 5 0 7-2 7-7Z" fill="#FFD06A"/>
+</svg>

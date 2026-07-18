@@ -1,0 +1,61 @@
+name: Sanitized bug report / 匿名化した不具合報告
+description: Report without playback or account data / 再生データやアカウント情報を含めずに報告します
+title: "[Bug / 不具合]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include full URLs, title or episode identifiers, browser profiles,
+        cookies, credentials, screenshots, media, manifests, HAR files, DRM or
+        license traffic, PSSH data, or raw browser logs.
+
+        完全なURL、作品・エピソード識別子、ブラウザープロファイル、Cookie、
+        認証情報、スクリーンショット、メディア、マニフェスト、HAR、DRMまたは
+        ライセンス通信、PSSHデータ、未加工のブラウザーログを含めないでください。
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check / プライバシー確認
+      options:
+        - label: I removed account, playback, and identifying data. / アカウント情報、再生情報、個人を特定できる情報を取り除きました。
+          required: true
+        - label: I did not attach captured files or raw logs. / 取得したファイルや未加工ログを添付していません。
+          required: true
+  - type: input
+    id: extension_version
+    attributes:
+      label: Extension version / 拡張機能のバージョン
+      placeholder: Copy only the version number shown in about:addons / about:addonsに表示されるバージョン番号だけを入力
+    validations:
+      required: true
+  - type: input
+    id: firefox_version
+    attributes:
+      label: Firefox and operating system versions / FirefoxとOSのバージョン
+      placeholder: Firefox version; OS name and version / Firefoxのバージョン、OS名とバージョン
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Observed behavior / 実際の動作
+      description: Do not identify the title, episode, account, or URL. / 作品名、エピソード、アカウント、URLを記載しないでください。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction / 最小限の再現手順
+      description: Use only generic actions that do not identify a title or episode. / 作品やエピソードを特定しない一般的な操作だけを記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Optional sanitized diagnostics / 任意の匿名化済み診断情報
+      description: Include only apiVersion, counters, skipReasons, and lastDecision; omit scope and installedAt. / apiVersion、counters、skipReasons、lastDecisionだけを含め、scopeとinstalledAtは除外してください。
+      render: json
+    validations:
+      required: false

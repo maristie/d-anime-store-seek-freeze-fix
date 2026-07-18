@@ -1,0 +1,10 @@
+{
+  "extensionName": {
+    "message": "Seek Freeze Fix for d Anime Store",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "Fixes a Firefox issue on d Anime Store where seeking shows a later frame and temporarily freezes the video.",
+    "description": "Description of the extension"
+  }
+}
