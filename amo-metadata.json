@@ -1,0 +1,17 @@
+{
+  "slug": "d-anime-store-seek-freeze-fix",
+  "summary": {
+    "ja": "Firefoxでdアニメストアの動画をシークすると、数秒先の映像が表示されたまま一時的に止まる問題を修正します。",
+    "en-US": "Fixes a Firefox issue on d Anime Store where seeking shows a later frame and temporarily freezes the video."
+  },
+  "homepage": {
+    "ja": "https://github.com/maristie/d-anime-store-seek-freeze-fix",
+    "en-US": "https://github.com/maristie/d-anime-store-seek-freeze-fix"
+  },
+  "categories": [
+    "other"
+  ],
+  "version": {
+    "license": "MPL-2.0"
+  }
+}
