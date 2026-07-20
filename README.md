@@ -111,7 +111,8 @@ npm run package
 The unsigned package is written to `dist/d-anime-store-seek-freeze-fix.xpi`.
 Packaging verifies that the archive contains exactly the readable, unbundled
 `manifest.json`, `rap-fix.js`, Japanese and English locale catalogs, original
-SVG icon, and `LICENSE`, and that all six match the working-tree source.
+SVG artwork, six exact-size PNG icon renditions, and `LICENSE`, and that every
+packaged file matches the working-tree source.
 
 The tests construct synthetic ISO BMFF data in memory. No captured media,
 account data, browser profile, site response, or investigation artifact is

@@ -5,11 +5,12 @@
   "description": "__MSG_extensionDescription__",
   "default_locale": "ja",
   "icons": {
-    "16": "icons/accurate-seek.svg",
-    "32": "icons/accurate-seek.svg",
-    "48": "icons/accurate-seek.svg",
-    "64": "icons/accurate-seek.svg",
-    "96": "icons/accurate-seek.svg"
+    "16": "icons/accurate-seek-16.png",
+    "32": "icons/accurate-seek-32.png",
+    "48": "icons/accurate-seek-48.png",
+    "64": "icons/accurate-seek-64.png",
+    "96": "icons/accurate-seek-96.png",
+    "128": "icons/accurate-seek-128.png"
   },
   "browser_specific_settings": {
     "gecko": {

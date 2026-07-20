@@ -25,6 +25,7 @@ const ICON_SOURCE = readFileSync(
   new URL("../extension/icons/accurate-seek.svg", import.meta.url),
   "utf8",
 );
+const ICON_PNG_SIZES = [16, 32, 48, 64, 96, 128];
 const MIME = 'video/mp4; codecs="avc1.42c01e"';
 const NON_SYNC_SAMPLE_FLAG = 0x00010000;
 const STATUS_KEY = "__danimeFirefoxRapFixV1";
@@ -763,14 +764,23 @@ test("manifest uses Japanese-primary localization with a complete English transl
   }
 });
 
-test("manifest declares original scalable artwork for small, standard, and high-resolution sizes", () => {
+test("manifest declares exact-size PNG artwork for AMO and Firefox", () => {
   assert.deepEqual(MANIFEST.icons, {
-    16: "icons/accurate-seek.svg",
-    32: "icons/accurate-seek.svg",
-    48: "icons/accurate-seek.svg",
-    64: "icons/accurate-seek.svg",
-    96: "icons/accurate-seek.svg",
+    16: "icons/accurate-seek-16.png",
+    32: "icons/accurate-seek-32.png",
+    48: "icons/accurate-seek-48.png",
+    64: "icons/accurate-seek-64.png",
+    96: "icons/accurate-seek-96.png",
+    128: "icons/accurate-seek-128.png",
   });
+  for (const size of ICON_PNG_SIZES) {
+    const icon = readFileSync(
+      new URL(`../extension/icons/accurate-seek-${size}.png`, import.meta.url),
+    );
+    assert.deepEqual([...icon.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+    assert.equal(icon.readUInt32BE(16), size);
+    assert.equal(icon.readUInt32BE(20), size);
+  }
   assert.match(ICON_SOURCE, /<svg[^>]+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
   assert.match(ICON_SOURCE, /viewBox="0 0 96 96"/);
   assert.doesNotMatch(

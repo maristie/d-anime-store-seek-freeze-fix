@@ -26,6 +26,12 @@ const expectedRuntimeEntries = [
   "LICENSE",
   "_locales/en/messages.json",
   "_locales/ja/messages.json",
+  "icons/accurate-seek-128.png",
+  "icons/accurate-seek-16.png",
+  "icons/accurate-seek-32.png",
+  "icons/accurate-seek-48.png",
+  "icons/accurate-seek-64.png",
+  "icons/accurate-seek-96.png",
   "icons/accurate-seek.svg",
   "manifest.json",
   "rap-fix.js",
@@ -112,7 +118,6 @@ const options = parseArgs(process.argv.slice(2));
 const output = options.output;
 const manifestPath = path.join(root, "extension", "manifest.json");
 const sourcePath = path.join(root, "extension", "rap-fix.js");
-const iconPath = path.join(root, "extension", "icons", "accurate-seek.svg");
 const manifest = readJson(manifestPath);
 const packageJson = readJson(path.join(root, "package.json"));
 const packageLock = readJson(path.join(root, "package-lock.json"));
@@ -222,9 +227,12 @@ if (options.lintOnly) {
   if (sha256(packagedSource) !== sha256(readFileSync(sourcePath))) {
     throw new Error("Packaged rap-fix.js does not match the working-tree source");
   }
-  const packagedIcon = readFromXpi("icons/accurate-seek.svg");
-  if (sha256(packagedIcon) !== sha256(readFileSync(iconPath))) {
-    throw new Error("Packaged icon does not match the working-tree source");
+  for (const iconEntry of expectedRuntimeEntries.filter((entry) => entry.startsWith("icons/"))) {
+    const packagedIcon = readFromXpi(iconEntry);
+    if (sha256(packagedIcon) !==
+        sha256(readFileSync(path.join(root, "extension", iconEntry)))) {
+      throw new Error(`Packaged ${iconEntry} does not match the working-tree source`);
+    }
   }
   const packagedLicense = readFromXpi("LICENSE");
   if (sha256(packagedLicense) !== sha256(readFileSync(path.join(root, "LICENSE")))) {
