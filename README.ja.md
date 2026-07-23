@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+[Firefox Browser Add-onsから拡張機能をインストール](https://addons.mozilla.org/firefox/addon/d-anime-store-seek-freeze-fix/)
+
 Firefoxでdアニメストアの動画をシークした直後、指定位置より数秒先の
 静止画が表示され、音声と`currentTime`は指定位置から進んでいるのに
 映像だけが一時的に止まることがあります。本拡張機能は、この問題を

@@ -2,6 +2,8 @@
 
 [日本語](README.ja.md)
 
+[Install the extension from Firefox Browser Add-ons](https://addons.mozilla.org/firefox/addon/d-anime-store-seek-freeze-fix/)
+
 Seek Freeze Fix for d Anime Store addresses a Firefox problem in which an
 accurate seek can immediately show a still frame several seconds later while
 audio and `currentTime` continue from the requested position. The video remains
