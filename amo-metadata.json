@@ -1,8 +1,13 @@
 {
   "slug": "d-anime-store-seek-freeze-fix",
+  "default_locale": "ja",
   "summary": {
     "ja": "Firefoxでdアニメストアの動画をシークすると、数秒先の映像が表示されたまま一時的に止まる問題を修正します。",
     "en-US": "Fixes a Firefox issue on d Anime Store where seeking shows a later frame and temporarily freezes the video."
+  },
+  "description": {
+    "ja": "Firefoxでdアニメストアの動画をシークした直後、指定位置より数秒先の静止画が表示され、音声は進んでいるのに映像だけが一時的に止まる問題を修正します。\n\n本拡張機能は、問題を引き起こすフラグメント化MP4のサンプル依存関係メタデータを、FirefoxがMedia Source Extensionsへ取り込む前に修正します。指定したシーク位置自体は変更しません。既知の暗号化H.264パッケージングだけを対象とし、修正に必要な条件を満たさないデータには手を加えません。\n\nデータを外部へ送信せず、永続的にも保存しません。バックグラウンドスクリプト、外部へのリクエスト、解析機能、永続ストレージは使用しません。これは独立したコミュニティプロジェクトであり、NTTドコモ、dアニメストア、Mozillaおよび各社の関係会社による提供、推奨、サポートは受けていません。",
+    "en-US": "After seeking a video on d Anime Store in Firefox, a still frame from several seconds later can appear while audio continues and the video temporarily freezes. This extension fixes that problem.\n\nIt repairs the incorrect fragmented-MP4 sample-dependency metadata before Firefox indexes the matching Media Source Extensions append. It does not change the requested seek time. The repair is limited to known encrypted H.264 packaging, and data that does not meet every repair-specific condition passes through unchanged.\n\nThe extension sends no data off the device and retains none persistently. It has no background script, remote requests, analytics, or persistent storage. This is an independent community project and is not affiliated with, endorsed by, or supported by NTT DOCOMO, d Anime Store, Mozilla, or their affiliates."
   },
   "homepage": {
     "ja": "https://github.com/maristie/d-anime-store-seek-freeze-fix",

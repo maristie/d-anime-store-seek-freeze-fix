@@ -13,6 +13,10 @@ const MANIFEST = JSON.parse(readFileSync(
   new URL("../extension/manifest.json", import.meta.url),
   "utf8",
 ));
+const AMO_METADATA = JSON.parse(readFileSync(
+  new URL("../amo-metadata.json", import.meta.url),
+  "utf8",
+));
 const EN_MESSAGES = JSON.parse(readFileSync(
   new URL("../extension/_locales/en/messages.json", import.meta.url),
   "utf8",
@@ -761,6 +765,23 @@ test("manifest uses Japanese-primary localization with a complete English transl
       assert.equal(typeof entry.description, "string");
       assert.ok(entry.description.length > 0);
     }
+  }
+});
+
+test("Firefox details metadata includes the developer, homepage, and AMO descriptions", () => {
+  const homepage = "https://github.com/maristie/d-anime-store-seek-freeze-fix";
+  assert.equal(AMO_METADATA.default_locale, "ja");
+  assert.deepEqual(MANIFEST.developer, {
+    name: "maristie",
+    url: homepage,
+  });
+  assert.deepEqual(AMO_METADATA.homepage, {
+    ja: homepage,
+    "en-US": homepage,
+  });
+  for (const locale of ["ja", "en-US"]) {
+    assert.equal(typeof AMO_METADATA.description[locale], "string");
+    assert.ok(AMO_METADATA.description[locale].length > AMO_METADATA.summary[locale].length);
   }
 });
 

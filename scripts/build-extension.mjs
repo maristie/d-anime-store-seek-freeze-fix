@@ -19,6 +19,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const expectedAddonName = "__MSG_extensionName__";
 const expectedAddonDescription = "__MSG_extensionDescription__";
 const expectedDefaultLocale = "ja";
+const expectedDeveloperName = "maristie";
+const expectedHomepage = "https://github.com/maristie/d-anime-store-seek-freeze-fix";
 const expectedAddonId = "{f84354d0-0970-4bfa-aa0a-f28787971a4c}";
 const expectedPackageName = "d-anime-store-seek-freeze-fix";
 const expectedWebExtVersion = "10.5.0";
@@ -127,7 +129,9 @@ const lockedWebExtVersion = packageLock.packages?.["node_modules/web-ext"]?.vers
 
 if (manifest.name !== expectedAddonName ||
     manifest.description !== expectedAddonDescription ||
-    manifest.default_locale !== expectedDefaultLocale) {
+    manifest.default_locale !== expectedDefaultLocale ||
+    manifest.developer?.name !== expectedDeveloperName ||
+    manifest.developer?.url !== expectedHomepage) {
   throw new Error("Unexpected extension localization metadata");
 }
 if (addonId !== expectedAddonId) {
